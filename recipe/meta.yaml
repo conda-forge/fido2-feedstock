@@ -1,5 +1,5 @@
 {% set name = "fido2" %}
-{% set version = "2.2.1" %}
+{% set version = "2.3.0" %}
 {% set python_min = "3.10" %}
 
 package:
@@ -7,8 +7,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/fido2-{{ version }}.tar.gz
-  sha256: 85787428a94c3f8eaf72f0ff30afba983b559a1b1b795c93318c81b4ad4062c4
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/fido2-{{ version }}.tar.gz
+  sha256: 59e49df81d8f471966648e694be02f21a7ca2e4eb2fac3a03da6db8c54aa56d8
 
 build:
   noarch: python
@@ -22,7 +22,8 @@ requirements:
     - pip
   run:
     - python >={{ python_min }},<4.0
-    - cryptography >=2.6,!=35,<52
+    - cryptography <54,>=40
+    # - pyscard <3,>=1.9
     # - pyscard <3,>=1.9
     # - pyscard <3,>=1.9
     # - pyscard <3,>=1.9
